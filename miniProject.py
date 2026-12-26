@@ -97,7 +97,7 @@ for file in os.listdir(folder_path):
         and please give a proper score scritcly provide exprience in integer from resumes.
 
 
-        Do not provide explanations, tables, key factors, or additional information.
+        Do not provide explanations, tables, key factors, or additional informations.
         """       
         messagemy = {
             "role":role,
