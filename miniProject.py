@@ -35,7 +35,7 @@ response_format ={
 
 Job_Desc ="We are looking for an enthusiastic Salesforce Developer with 0–2 years of experience applications." \
 " The candidate should have strong knowledge of Salesforce,Apex ,MySQL, and REST APIs. A B.Tech/B.E. degree in Computer Science or IT is preferred." \
-" Knowledge of Git, Docker, and AWS will be an added advantage. Responsibilities include developing REST APIs, managing databases, debugging applications, writing clean code, and collaborating with development teams." 
+" Knowledge of Git, Docker,Machine learning and AWS will be an added advantage. Responsibilities include developing REST APIs, managing databases, debugging applications, writing clean code, and collaborating with development teams." 
 
 
 
