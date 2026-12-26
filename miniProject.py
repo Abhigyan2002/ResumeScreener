@@ -93,7 +93,7 @@ for file in os.listdir(folder_path):
         Compare the Job Description: {JDResponse}
         with the Resume: {ResumeResponse} properly 
 
-        Calculate the matching score out of 100. And return Anwer like Matching score : 80 Expereince : 2 years
+        Calculate the matching score out of 100. And return Anwer like Matching score : 80; Expereince: 2 years
         and please give a proper score scritcly provide exprience in integer from resumes.
 
 
