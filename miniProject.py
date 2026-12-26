@@ -41,7 +41,7 @@ Job_Desc ="We are looking for an enthusiastic Salesforce Developer with 0–2 ye
 
 
 role = "system"
-sys_prompt = f""""You are an expert HR assistant who would be extracting the information from the Job Description{Job_Desc} provided and would produce a json format strictly based on the {schema} "Do not include any additional information.".
+sys_prompt = f"""You are an expert HR assistant who would be extracting the information from the Job Description{Job_Desc} provided and would produce a json format strictly based on the {schema} "Do not include any additional information.".
 """
 sys_message = {
     "role":role,
@@ -89,15 +89,15 @@ for file in os.listdir(folder_path):
         )
         ResumeResponse = response.choices[0].message.content
         role = "user"
-        promptmy = promptmy = f"""
+        promptmy = f"""
         Compare the Job Description: {JDResponse}
         with the Resume: {ResumeResponse} properly 
 
-        Calculate the matching score out of 100. And return Anwer like Matching score : 80; Expereince: 2 years
-        and please give a proper score scritcly provide exprience in integer from resumes.
+        Calculate the matching score out of 100. And return Answer like Matching score : 80; Experience: 2 years
+        and please give a proper score strictly provide exprience in integer from resumes.
 
 
-        Do not provide explanations, tables, key factors, or additional informations.
+        Do not provide explanations, tables, key factors, or additional information.
         """       
         messagemy = {
             "role":role,
