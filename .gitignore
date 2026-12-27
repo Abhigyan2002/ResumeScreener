@@ -1,11 +1,25 @@
+
 # Python-generated files
 __pycache__/
-*.py[oc]
+*.py[cod]
 build/
 dist/
 wheels/
-*.egg-info
+*.egg-info/
 
-# Virtual environments
-.venv
+# Python virtual environments
+.venv/
+venv/
+
+# Environment variables and secrets
 .env
+.env.*
+
+# macOS
+.DS_Store
+
+# Node.js
+node_modules/
+
+#Uploaded files
+backend/storage/
