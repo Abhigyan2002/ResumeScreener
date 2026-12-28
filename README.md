@@ -71,7 +71,7 @@ uv sync
 Start the FastAPI development server:
 
 ```bash
-uv run fastapi dev main.py
+uv run fastapi dev app/main.py
 ```
 
 The backend API will be available at:

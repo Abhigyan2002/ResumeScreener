@@ -21,5 +21,8 @@ venv/
 # Node.js
 node_modules/
 
+# logs
+logs/
+
 #Uploaded files
 backend/storage/
