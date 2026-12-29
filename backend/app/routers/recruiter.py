@@ -5,9 +5,9 @@ from app.services.candidate_service import analyze_resume_with_text_jd, analyze_
 logger = logging.getLogger(__name__)
 router=APIRouter()
 
-@router.post("/analyze/text")
+@router.post("/analyze/text_r")
 async def analyze_resume(
-    resume: UploadFile = File(...),
+    resume: list[UploadFile] = File(...),
     job_description: str = Form(...)
 ):
     """
@@ -17,7 +17,8 @@ async def analyze_resume(
     try: 
         result = await analyze_resume_with_text_jd(
             resume,
-            job_description
+            job_description,
+            sender="r"
         )
         logger.info("Candidate resume analysis completed successfully")
         return {
@@ -33,9 +34,9 @@ async def analyze_resume(
             detail="Unable to analyze resume. Please try again later"
         )
 
-@router.post("/analyze/pdf")
+@router.post("/analyze/pdf_r")
 async def analyze_resume(
-    resume: UploadFile = File(...),
+    resume: list[UploadFile] = File(...),
     job_description: UploadFile = File(...)
 ):
     """
@@ -45,7 +46,8 @@ async def analyze_resume(
     try: 
         result = await analyze_resume_with_pdf_jd(
             resume,
-            job_description
+            job_description,
+            sender="r"
         )
         logger.info("Candidate resume analysis completed successfully")
         return {

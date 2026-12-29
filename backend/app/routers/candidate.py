@@ -5,7 +5,7 @@ from app.services.candidate_service import analyze_resume_with_text_jd, analyze_
 logger = logging.getLogger(__name__)
 router=APIRouter()
 
-@router.post("/analyze/text")
+@router.post("/analyze/text_c")
 async def analyze_resume(
     resume: list[UploadFile] = File(...),
     job_description: str = Form(...)
@@ -33,7 +33,7 @@ async def analyze_resume(
             detail="Unable to analyze resume. Please try again later"
         )
 
-@router.post("/analyze/pdf")
+@router.post("/analyze/pdf_c")
 async def analyze_resume(
     resume: list[UploadFile] = File(...),
     job_description: UploadFile = File(...)

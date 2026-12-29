@@ -4,6 +4,7 @@ import logging
 
 from app.core.llm_config import client, MODEL
 from app.schemas.common import JD, Resume, ResponseSchema
+from app.schemas.candidate import CandidateResponseSchema
 
 logger = logging.getLogger(__name__)
 
@@ -42,8 +43,9 @@ async def generate_structured_output(
 
 async def find_score(
     resume: str,
-    job_description: str
-) -> ResponseSchema:
+    job_description: str,
+    sender: str = "c"
+) -> ResponseSchema|CandidateResponseSchema:
 
     logger.info("Starting resume matching analysis")
 
@@ -181,18 +183,25 @@ async def find_score(
         in the evaluation based on the completeness and
         reliability of the available information.
 
-        Return only valid JSON matching this schema:
-        {ResponseSchema.model_json_schema()}
         """
-
-
+        if sender == "c":
+            response_schema = CandidateResponseSchema
+            comparison_prompt +="""
+                suggestions:
+                A list of strings providing actionable suggestion for the candidate to improve their resume score and increase their chances of being schortlisted based on the specific job description uploaded. Each suggestion should be concise, practical, and directly related to the candidate's qualifications and experience as presented in the resume. Avoid generic advice; focus on specific areas where the candidate can enhance their resume to better align with the job requirements.
+            """
+            
+        else:
+            response_schema = ResponseSchema
+        comparison_prompt += f"""Strictly adhere to the following JSON schema for your response: {response_schema.model_json_schema()}"""
+        
         result_json = await generate_structured_output(
             comparison_prompt,
-            ResponseSchema.model_json_schema()
+            response_schema.model_json_schema()
         )
 
         # Validate final response
-        result = ResponseSchema.model_validate_json(result_json)
+        result = response_schema.model_validate_json(result_json)
 
         logger.info("Resume matching analysis completed successfully")
 
