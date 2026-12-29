@@ -24,7 +24,7 @@ class Resume(BaseModel):
 
 class ResponseSchema(BaseModel):
     model_config = ConfigDict(extra="forbid")
-
+    name: str
     matching_score: int = Field(ge=0, le=100)
     pros: list[str]
     cons: list[str]

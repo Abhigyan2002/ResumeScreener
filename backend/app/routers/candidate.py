@@ -7,7 +7,7 @@ router=APIRouter()
 
 @router.post("/analyze/text")
 async def analyze_resume(
-    resume: UploadFile = File(...),
+    resume: list[UploadFile] = File(...),
     job_description: str = Form(...)
 ):
     """
@@ -35,7 +35,7 @@ async def analyze_resume(
 
 @router.post("/analyze/pdf")
 async def analyze_resume(
-    resume: UploadFile = File(...),
+    resume: list[UploadFile] = File(...),
     job_description: UploadFile = File(...)
 ):
     """
