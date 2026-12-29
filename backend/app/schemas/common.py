@@ -29,3 +29,4 @@ class ResponseSchema(BaseModel):
     pros: list[str]
     cons: list[str]
     confidence_level: int = Field(ge=0, le=100)
+    fileName: str

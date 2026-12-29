@@ -4,7 +4,7 @@ from app.schemas.candidate import CandidateResponseSchema
 from app.schemas.common import ResponseSchema
 from app.services.llm_service import generate_structured_output
 
-async def generate_final_response(
+async def generate_final_response_recruiter(
     results: list[ResponseSchema]|list[CandidateResponseSchema]
 )->RecruiterSuggestionSchema:
     schema=RecruiterSuggestionSchema

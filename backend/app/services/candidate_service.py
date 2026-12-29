@@ -1,74 +1,24 @@
 
-import logging
+from app.core.llm_config import client, MODEL
+from app.schemas.candidate import CandidateOverallResponseSchema, CandidateResponseSchema
+from app.schemas.common import ResponseSchema
+from app.services.llm_service import generate_structured_output
 
-from fastapi import UploadFile
-
-from app.services.resume_parser import parse_resume
-from app.services.jd_parser import parse_jd
-from app.services.llm_service import find_score
-from app.services.recruiter_service import generate_final_response
-
-logger = logging.getLogger(__name__)
-
-
-async def analyze_resume_with_text_jd(
-    resumes: list[UploadFile],
-    job_description: str,
-    sender: str = "c"
-):
-    logger.info("Candidate analysis with text JD started")
-    results=[]
-    for resume in resumes:
+async def generate_final_response_candidate(
+    results: list[ResponseSchema]|list[CandidateResponseSchema]
+)->CandidateOverallResponseSchema:
+    schema=CandidateOverallResponseSchema
+    prompt = f"""
+        You are an expert HR assistant. You have been provided with the results of multiple candidates' resumes analyzed against a job description. Your task is to generate a final response that includes a suggestion for the candidate to how to improve their resume to match the job description. The suggestion should be based on the analysis results provided. There can be multiple resume versions of the same candidate. Please provide your suggestion in a concise manner, highlighting the strengths and weaknesses available in each resumes and how can they make one resume which would be suitable for the job that can include the pros already present in the resumes. You can also suggest to expand their knowledge in certain areas if required. You should suggest one resume of the candidate which would be suitable for the job among what is already available. If you detect multiple candidate resumes then point that out including the number of unique candidates based on the name and then also suggest which resume would be most suitable per candidate. Your response should be structured strictly in the given JSON format:
+        {schema.model_json_schema()}. Do not provide any additional information or explanations outside the JSON structure.
         
-        try:
-            resume_text = parse_resume(resume)
-
-            result = await find_score(
-                resume=resume_text,
-                job_description=job_description,
-                sender=sender
-            )
-
-            logger.info("Resume {resume.filename} analysis completed")
-            results.append(result)
-            
-        except Exception:
-            logger.exception("Candidate analysis with text JD failed")
-            raise
-    if sender == "r":
-        final_result = await generate_final_response(
-            results
-        )
-        results.append(final_result)
-    return results
-
-async def analyze_resume_with_pdf_jd(
-    resumes: list[UploadFile],
-    job_description: UploadFile,
-    sender:str = "c"
-):
-    logger.info("Candidate analysis with PDF JD started")
-    results = []
-    for resume in resumes:
-        try:
-            resume_text = parse_resume(resume)
-            jd_text = parse_jd(job_description)
-
-            result = await find_score(
-                resume=resume_text,
-                job_description=jd_text,
-                sender=sender
-            )
-
-            logger.info("Resume {resume.filename} analysis completed")
-            results.append(result)
+        These are the results of the candidates' resume analysis:
+        {results}
+    """
+    response= await generate_structured_output(
+        prompt=prompt,
+        schema=schema.model_json_schema()
+    )
+    result=schema.model_validate_json(response)
+    return result
     
-        except Exception:
-            logger.exception("Candidate analysis with PDF JD failed")
-            raise
-    if sender == "r":
-        final_result = await generate_final_response(
-            results
-        )
-        results.append(final_result)
-    return results

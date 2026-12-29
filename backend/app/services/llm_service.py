@@ -44,7 +44,8 @@ async def generate_structured_output(
 async def find_score(
     resume: str,
     job_description: str,
-    sender: str = "c"
+    fileName: str,
+    sender: str = "c",
 ) -> ResponseSchema|CandidateResponseSchema:
 
     logger.info("Starting resume matching analysis")
@@ -98,6 +99,9 @@ async def find_score(
 
         CANDIDATE RESUME:
         {resume_data.model_dump_json(indent=2)}
+        
+        CANDIDATE RESUME FILE NAME:
+        {fileName}
 
         ========================================
         SCORING METHODOLOGY

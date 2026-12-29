@@ -1,6 +1,6 @@
 import logging
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
-from app.services.candidate_service import analyze_resume_with_text_jd, analyze_resume_with_pdf_jd
+from app.services.common_service import analyze_resume_with_text_jd, analyze_resume_with_pdf_jd
 
 logger = logging.getLogger(__name__)
 router=APIRouter()
