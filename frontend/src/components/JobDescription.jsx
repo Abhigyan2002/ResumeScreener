@@ -1,17 +1,16 @@
 import { useRef } from 'react'
-import { FileSpreadsheet, FileText, FileUp, BriefcaseBusiness, UploadCloud, X } from 'lucide-react'
+import { FileText, FileUp, BriefcaseBusiness, UploadCloud, X } from 'lucide-react'
 
 const tabs = [
   { id: 'text', label: 'Paste text', icon: FileText },
   { id: 'pdf', label: 'PDF', icon: FileUp },
-  { id: 'xlsx', label: 'Excel', icon: FileSpreadsheet },
 ]
 
 export default function JobDescription({
   jdType, onTypeChange, jdText, onTextChange, jdFile, onFile, onRemoveFile, formatBytes,
 }) {
   const inputRef = useRef(null)
-  const accept = jdType === 'pdf' ? '.pdf,application/pdf' : '.xlsx,.xls'
+  const accept = '.pdf,application/pdf'
   const selectedTab = tabs.find(tab => tab.id === jdType)
 
   return (
@@ -74,7 +73,7 @@ export default function JobDescription({
             {jdFile ? (
               <div className="flex min-h-[260px] items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-emerald-600">
-                  {jdType === 'pdf' ? <FileText size={21} /> : <FileSpreadsheet size={21} />}
+                  <FileText size={21} />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold text-slate-800">{jdFile.name}</p>
@@ -94,14 +93,14 @@ export default function JobDescription({
                   <UploadCloud size={23} />
                 </span>
                 <span className="text-sm font-semibold text-slate-800">Upload job description</span>
-                <span className="mt-1 text-xs text-slate-500">Choose one {jdType === 'pdf' ? 'PDF' : 'XLS or XLSX'} file</span>
+                <span className="mt-1 text-xs text-slate-500">Choose one PDF file</span>
                 <span className="mt-4 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm">Browse files</span>
               </button>
             )}
           </div>
         )}
         <p className="mt-4 text-[11px] leading-5 text-slate-400">
-          Supported formats: TXT via paste, PDF, XLS and XLSX. Only one job description can be used per screening.
+          Supported formats: plain text or PDF. Only one job description can be used per screening.
         </p>
       </div>
     </section>

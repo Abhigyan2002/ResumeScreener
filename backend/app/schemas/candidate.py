@@ -7,4 +7,4 @@ class CandidateResponseSchema(BaseModel):
     suggestions: list[str]
     
 class CandidateOverallResponseSchema(BaseModel):
-    overall_suggestions: str
+    overall_suggestions: list[str]

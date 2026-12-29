@@ -1,6 +1,4 @@
 import {
-  FileText,
-  Upload,
   BrainCircuit,
   ChartNoAxesCombined,
   ArrowRight,
@@ -15,9 +13,9 @@ const steps = [
     number: '01',
     title: 'Upload Job Description',
     description:
-      'Provide the job description in your preferred format. You can paste plain text or upload a PDF or Excel file.',
+      'Provide the job description as pasted text or upload a PDF.',
     icon: BriefcaseBusiness,
-    details: ['Plain text', 'PDF document', 'XLS / XLSX']
+    details: ['Plain text', 'PDF document']
   },
   {
     number: '02',

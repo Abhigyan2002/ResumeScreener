@@ -9,7 +9,7 @@ async def generate_final_response_recruiter(
 )->RecruiterSuggestionSchema:
     schema=RecruiterSuggestionSchema
     prompt = f"""
-        You are an expert HR assistant. You have been provided with the results of multiple candidates' resumes analyzed against a job description. Your task is to generate a final response that includes a suggestion for the recruiter on whom to consider amongst the avaialable candidates. The suggestion should be based on the analysis results provided. Please provide your suggestion in a concise manner, highlighting the strengths and weaknesses of each candidate. Your response should be structured in the given JSON format: {schema.model_json_schema()}. Do not provide any additional information or explanations outside the JSON structure. 
+        You are an expert HR assistant. You have been provided with the results of multiple candidates' resumes analyzed against a job description. Your task is to generate a final response that includes a suggestion for the recruiter on whom to consider amongst the avaialable candidates. You shall also generate a ranking of the suitable candidates and arrange them on descending order of preference in the ranking_suggestions field of the schema. The suggestion should be based on the analysis results provided. Please provide your suggestion in a very concise manner, highlighting the strengths and weaknesses of each candidate. Your response should be structured in the given JSON format: {schema.model_json_schema()}. Do not provide any additional information or explanations outside the JSON structure. 
         
         These are the results of the candidates' resume analysis:
         {results}

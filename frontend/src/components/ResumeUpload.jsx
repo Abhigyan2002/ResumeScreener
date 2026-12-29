@@ -1,7 +1,14 @@
 import { useRef, useState } from 'react'
 import { FileText, Files, UploadCloud, X, FilePlus2 } from 'lucide-react'
 
-export default function ResumeUpload({ resumes, onAdd, onRemove, formatBytes }) {
+export default function ResumeUpload({
+  resumes,
+  onAdd,
+  onRemove,
+  formatBytes,
+  portalMode,
+}) {
+  const isCandidate = portalMode === 'candidate'
   const inputRef = useRef(null)
   const [isDragging, setIsDragging] = useState(false)
 
@@ -20,8 +27,14 @@ export default function ResumeUpload({ resumes, onAdd, onRemove, formatBytes }) 
           </span>
           <div>
             <div className="text-xs font-semibold tracking-wide text-violet-600">STEP 02</div>
-            <h2 className="mt-1 text-base font-semibold text-slate-900">Candidate resumes</h2>
-            <p className="mt-1 text-xs text-slate-500">Upload one or more candidate profiles.</p>
+            <h2 className="mt-1 text-base font-semibold text-slate-900">
+              {isCandidate ? 'Your resumes' : 'Candidate resumes'}
+            </h2>
+            <p className="mt-1 text-xs text-slate-500">
+              {isCandidate
+                ? 'Upload one or more versions of your resume.'
+                : 'Upload one or more candidate profiles.'}
+            </p>
           </div>
         </div>
         <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-500">PDF only</span>
